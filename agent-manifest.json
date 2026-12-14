@@ -1,0 +1,80 @@
+{
+  "brand": "Court Hopper",
+  "networks": [
+    {
+      "name": "court_hopper",
+      "front_man": "court_hopper_assistant",
+      "hocon": "./court_hopper.network.json",
+      "description": "Asks Marrow Point's independent sports clubs, each on its own site, for a free court that fits your plan, compares prices and asks the club you pick to hold it.",
+      "tags": [
+        "agentified-website",
+        "sports",
+        "booking",
+        "multi-site"
+      ],
+      "sample_queries": [
+        "Find me a padel court tomorrow after 18:00 for 90 minutes, cheapest first.",
+        "Is there an indoor court on Saturday morning at either club?",
+        "Hold the Harbour Padel court at 19:00 for us.",
+        "Can you pay for the court for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://marrow-point-clubs.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls the club sites in allowed_peers, each only after the visitor agrees on a consent card. Holds open in the club's own window."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "court_hopper",
+    "front_man": "court_hopper_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4ed8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "court_hopper",
+        "front_man": "court_hopper_assistant",
+        "aliases": [
+          "court_hopper",
+          "court_hopper_assistant"
+        ],
+        "url": "court_hopper"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_hopper_info"
+    ]
+  }
+}
