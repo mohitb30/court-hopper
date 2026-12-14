@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "court_hopper"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}
