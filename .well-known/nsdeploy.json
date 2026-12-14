@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "court_hopper",
+      "front_man": "court_hopper_assistant",
+      "aliases": [
+        "court_hopper",
+        "court_hopper_assistant"
+      ],
+      "url": "court_hopper"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
