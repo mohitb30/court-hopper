@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "{{NET}}",
+      "front_man": "{{FRONT}}",
+      "aliases": [
+        "{{NET}}",
+        "{{FRONT}}"
+      ],
+      "url": "{{NET}}"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

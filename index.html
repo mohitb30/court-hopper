@@ -3,27 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Court Hopper · every free court in Marrow Point</title>
+  <title>Court Hopper: every free court in town</title>
+  <meta name="description" content="Ask every sports club in town for a free court at once. Each club keeps its own site, agent and court sheet. No booking platform, no fee.">
+  <link rel="agent-manifest" href="agent-manifest.json">
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="js/app.js"></script>
   <script type="module" src="site.js"></script>
 </head>
 <body>
-  <header class="top"><div class="wrap"><span class="brand">Court Hopper</span><span class="tag">Marrow Point · a made-up town for the Open Agentic Web Challenge</span></div></header>
-  <main class="wrap">
+  <header class="top"><div class="wrap"><a class="brand" href="./">Court Hopper</a>
+    <nav aria-label="Page"><a href="#assistant">Ask in words</a><a href="#how">How it works</a><a href="#clubs">For clubs</a></nav></div></header>
+  <main>
     <section class="hero">
-      <h1>Every free court in town.<br>No booking platform in the middle.</h1>
-      <p>Small clubs either pay a booking platform a cut of every booking or stay invisible to the apps people use. Here every club keeps its own site, its own agent and its own court sheet. Court Hopper’s assistant asks each club’s agent, in your browser and only after you agree, then the club holds the court in its own window. Court Hopper keeps no bookings and takes no fee.</p>
+      <svg class="lines" viewBox="0 0 600 400" aria-hidden="true" preserveAspectRatio="xMaxYMid slice"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M40 20h520v360H40zM40 65h520M40 335h520M300 0v400M165 65v270M435 65v270M165 200h270"/></g></svg>
+      <div class="wrap">
+        <h1>Every free court in town.<br>No booking platform in the middle.</h1>
+        <p class="lead">Each club keeps its own website, its own court sheet and its own agent. Court Hopper asks them all for you, and the club you pick holds the court itself.</p>
+        <form id="search" class="search" aria-label="Find a court">
+          <div class="fields">
+            <label>Sport<select id="s-sport"></select></label>
+            <label>Day<select id="s-day"></select></label>
+            <label>Start<select id="s-from"></select></label>
+            <label>Length<select id="s-length"><option value="60">60 minutes</option><option value="90" selected>90 minutes</option><option value="120">2 hours</option></select></label>
+            <label class="tick"><input type="checkbox" id="s-indoor">Indoor only</label>
+          </div>
+          <div class="who"><fieldset><legend>Ask</legend><div id="s-clubs" class="ask-clubs"></div></fieldset>
+            <button id="s-go" type="submit">Ask 2 clubs</button></div>
+          <p class="told">The clubs get the sport, day, time and length. Nothing about you.</p>
+        </form>
+      </div>
     </section>
-    <section>
-      <h2>Clubs Court Hopper asks</h2>
-      <div id="clubs" class="clubs"></div>
-      <p class="small">Any club can join: publish an agent network that shares <code>find_free_slots</code> and <code>request_hold</code>, and add it to the list.</p>
+
+    <div class="wrap">
+    <section id="results" hidden>
+      <h2 id="results-title" tabindex="-1">Free courts</h2>
+      <ul id="asked" role="status"></ul>
+      <div id="next-day" role="status"></div>
+      <div id="picks" class="picks"></div>
+      <p id="hold-status" role="status"></p>
+      <div id="boards" class="boards"></div>
+      <section id="my-holds" class="holds" hidden><h3>Held for you</h3><ul id="hold-list"></ul><p class="small">Court Hopper forgets these when you close this tab. The clubs keep them.</p></section>
+      <details id="log-box" class="log" hidden><summary>What was sent and what came back (<span id="log-count">0</span>)</summary><ol id="log" reversed></ol></details>
     </section>
+
     <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-  <h2 id="assistant-heading">Ask Court Hopper</h2>
-  <p>Say when and what you want to play. It asks each club’s own assistant, after you agree, compares free courts and prices, and asks the club you pick to hold one.</p>
+  <h2 id="assistant-heading">Or ask in your own words</h2>
+  <p>“Two of us, padel, any evening next week, indoors if it’s under 60 euros.” The assistant works it out, asks each club’s own agent after you agree on a card, and gets the court held. It needs an AI key of yours; the search above needs nothing.</p>
   <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
   <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
   <div id="agent-app">
@@ -36,7 +62,40 @@
   </div>
 </section>
 
+
+    <section id="how">
+      <h2>Who sees what</h2>
+      <div class="scroll"><table>
+        <thead><tr><th scope="col"></th><th scope="col">Court Hopper</th><th scope="col">The clubs you ask</th><th scope="col">The club you pick</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Sport, day, time, length</th><td>Yes, in your browser</td><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">Your name</th><td>Never</td><td>Never</td><td>Yes, typed in its own window</td></tr>
+          <tr><th scope="row">Your bookings</th><td>Not kept</td><td>No</td><td>Its own only</td></tr>
+          <tr><th scope="row">A fee or commission</th><td>None</td><td>None</td><td>You pay the club at its desk</td></tr>
+        </tbody></table></div>
+      <p>There is no Court Hopper server. Your browser reads each club’s published <code>agent-manifest.json</code>, opens the bridge it names, and asks for the two things the club chose to share: <code>find_free_slots</code> and <code>request_hold</code>. The assistant uses the same bridge.</p>
+    </section>
+
+    <section id="clubs" class="for-clubs">
+      <h2>Run a club? Be found without a platform</h2>
+      <div class="two">
+        <div>
+          <h3>Make your club’s site</h3>
+          <p>Fill in your courts, hours and prices, and download a finished website with its own agent. No code, no account, no fee. Put the folder on any web host.</p>
+          <p><a class="cta" href="kit/">Open the club kit</a></p>
+        </div>
+        <div>
+          <h3>Already online? Add your address</h3>
+          <p>Court Hopper checks what your site shares and puts it in the search, in this browser.</p>
+          <form id="add-club"><label for="club-address">Your club’s web address</label><div class="row"><input id="club-address" type="text" inputmode="url" autocomplete="url" placeholder="https://" required><button type="submit">Check and add</button></div></form>
+          <p class="small">No club at hand? <button type="button" class="linkish" data-club-address="https://marrow-point-clubs.github.io/old-mill-squash/">Try Old Mill Squash</button>, a site made with the kit.</p>
+          <p id="add-status" role="status"></p>
+          <ul id="add-checks" class="checks"></ul>
+        </div>
+      </div>
+    </section>
+    </div>
   </main>
-  <footer class="wrap foot">Made-up clubs and data. No payment is taken; holds are demo holds kept in the club’s browser window.</footer>
+  <footer class="wrap foot">Marrow Point, its clubs and their courts are made up for the <a href="https://github.com/cognizant-ai-labs/agentic-web">Open Agentic Web</a> Challenge. Nothing is paid. <a href="https://github.com/mohitb30/court-hopper">Code</a></footer>
 </body>
 </html>

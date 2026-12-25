@@ -1,6 +1,7 @@
 import { CLUBS } from "./clubs.js";
+import { Search } from "./search.js";
 
-/** Court Hopper's page: lists the clubs it asks. The assistant reads the same list. */
+/** Court Hopper's page. The search and the assistant ask the same clubs. */
 export class App {
   static page = null;
   constructor(doc) { this.doc = doc; this.now = new Date(); }
@@ -16,16 +17,6 @@ export class App {
     };
   }
 
-  start() {
-    const d = this.doc, list = d.querySelector("#clubs");
-    for (const c of CLUBS) {
-      const card = d.createElement("article"); card.className = "club";
-      const h = d.createElement("h3"); const a = d.createElement("a"); a.href = c.page; a.textContent = c.name; h.append(a);
-      const p = d.createElement("p"); p.textContent = c.note;
-      const s = d.createElement("p"); s.className = "sports"; s.textContent = c.sports.join(" · ");
-      const n = d.createElement("code"); n.textContent = c.network;
-      card.append(h, s, p, n); list.append(card);
-    }
-  }
+  start() { new Search().start(); }
 }
 if (typeof document !== "undefined") { App.page = new App(document); App.page.start(); }

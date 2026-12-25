@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Club kit: your club's own site and agent</title>
+  <meta name="description" content="Fill in your courts, hours and prices, and download a finished website with its own agent. No code, no account, no fee.">
+  <link rel="icon" href="../favicon.svg">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="kit.css">
+  <script type="module" src="kit.js"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap"><a class="brand" href="../">Court Hopper</a><nav aria-label="Page"><a href="../#clubs">For clubs</a></nav></div></header>
+  <main class="wrap kit">
+    <h1>Your club's own site and agent, in five minutes</h1>
+    <p class="lead">Fill this in and download a finished website: a page where people hold a court, an assistant on that page, and an agent that other sites can ask for your free courts. It's yours. There's no account and no fee, and nothing you type here leaves this page.</p>
+    <p><button type="button" id="example" class="linkish">Fill in an example club</button></p>
+    <form id="kit" novalidate>
+      <fieldset><legend>The club</legend>
+        <div class="grid">
+          <label>Name<input name="name" maxlength="60" autocomplete="organization"></label>
+          <label>Town<input name="town" maxlength="60" autocomplete="address-level2"></label>
+          <label class="wide">Address<input name="address" maxlength="120" autocomplete="street-address"></label>
+          <label>Phone<input name="phone" maxlength="40" autocomplete="tel"></label>
+          <label>Desk email for holds (optional)<input name="deskEmail" type="email" maxlength="100" autocomplete="email" aria-describedby="desk-help"></label>
+          <p id="desk-help" class="small wide">With an email, a hold opens a message to your desk with the court, time and name.</p>
+        </div>
+      </fieldset>
+      <fieldset><legend>Courts</legend><div id="courts" class="rows"></div><p class="err" data-for="courts"></p><button type="button" class="add" id="add-court">Add a court</button></fieldset>
+      <fieldset><legend>Opening hours and prices</legend>
+        <div class="grid four">
+          <label>Mon to Fri, opens<input name="wdOpen" type="time" step="1800" value="08:00"></label><label>closes<input name="wdClose" type="time" step="1800" value="22:00"></label>
+          <label>Sat and Sun, opens<input name="weOpen" type="time" step="1800" value="09:00"></label><label>closes<input name="weClose" type="time" step="1800" value="20:00"></label>
+          <p class="err wide" data-for="weekday"></p><p class="err wide" data-for="weekend"></p>
+          <label>Price an hour<input name="offPeakPerHour" type="number" min="0" step="0.5" value="20"></label><label>Peak price an hour<input name="peakPerHour" type="number" min="0" step="0.5" value="28"></label>
+          <label>Peak starts at<input name="peakFrom" type="time" step="1800" value="17:00"></label><label>Extra for indoor<input name="indoorSurchargePerHour" type="number" min="0" step="0.5" value="0"></label>
+          <label>Currency<select name="currency"><option>EUR</option><option>GBP</option><option>USD</option><option>CHF</option><option>INR</option><option>AUD</option><option>CAD</option><option>SEK</option><option>PLN</option></select></label>
+          <label class="tick wide3"><input name="weekendIsPeak" type="checkbox">Weekends cost the peak price</label>
+          <label class="wide">Cancelling<input name="cancellation" maxlength="160" value="Free up to 24 hours before; later, the full price is due."></label>
+          <label class="wide">House rules, one per line<textarea name="rules" rows="3" maxlength="600"></textarea></label>
+          <label class="wide">Closed days, such as 2027-04-05, separated by commas<input name="closedDates" maxlength="400"></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Regular bookings</legend><p class="small">Training, leagues, members' hours. These times are never offered.</p><div id="bookings" class="rows"></div><p class="err" data-for="bookings"></p><button type="button" class="add" id="add-booking">Add a regular booking</button></fieldset>
+      <fieldset><legend>Look and sharing</legend>
+        <div class="grid">
+          <label>Club color<input name="color" type="color" value="#0f5d6b"></label>
+          <p class="preview" id="preview" aria-hidden="true"><b></b><span></span></p>
+          <label class="tick wide"><input name="hopper" type="checkbox" checked>Court Hopper's visitors may ask for a hold, in your own window</label>
+          <p class="small wide">Every site can read your free times and prices, like anyone who opens your page. Only the sites you allow can open your hold window.</p>
+        </div>
+      </fieldset>
+      <p id="summary" class="err" role="alert" tabindex="-1"></p>
+      <button type="submit" class="cta big">Download my club's site</button>
+    </form>
+    <section id="done" class="done" hidden tabindex="-1">
+      <h2 id="done-title">Your site is ready</h2>
+      <ol>
+        <li><b>Unzip it</b> and open <code>README.md</code> for the details.</li>
+        <li><b>Put the folder online.</b> Any web host with https works. GitHub Pages is free.</li>
+        <li><b>Add the address</b> on <a href="../#clubs">Court Hopper</a>. It shows what it can read from your site.</li>
+      </ol>
+      <details><summary>What's inside (<span id="file-count"></span> files)</summary><ul id="files" class="files"></ul></details>
+      <h3>What other sites will read</h3>
+      <pre id="facts"></pre>
+    </section>
+  </main>
+  <footer class="wrap foot">The runtime inside is from <a href="https://github.com/cognizant-ai-labs/agentic-web">cognizant-ai-labs/agentic-web</a> (Apache 2.0). The kit is MIT licensed.</footer>
+</body>
+</html>

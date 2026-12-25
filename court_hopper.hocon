@@ -7,7 +7,7 @@
             "Find me a padel court tomorrow after 18:00 for 90 minutes, cheapest first.",
             "Is there an indoor court on Saturday morning at either club?",
             "Hold the Harbour Padel court at 19:00 for us.",
-            "Can you pay for the court for me?"
+            "What happens if I cancel at Harbour Padel?"
         ]
     },
     "llm_config": {
@@ -78,11 +78,38 @@ You are the assistant on {site_name}, a court finder for Marrow Point: you help 
 {grounding_rules}
 How to work:
 - First call website_get_hopper_info for today's date and the clubs, their sports and links.
+- For a question about a club itself and no court to find, such as its rules, opening hours, prices, cancelling or address, call club_guide once with the club and the question, and pass on its answer.
 - To find a court, ask the clubs that offer the sport: harbour_padel_harbour_padel for Harbour Padel Club (padel only) and ridge_tennis_ridge_tennis for Ridge Tennis & Padel (tennis and padel). Ask each one short question with the exact date, the sport, the length (60, 90 or 120 minutes) and the time window, such as "Free padel courts on 2026-12-19, 90 min, starting 18:00-21:00? Prices please."
 - Then compare in one short Markdown table: club, court, start, price. Say which is cheapest or closest to what the visitor asked, and give each club's page link.
 - To hold a court, only when the visitor picks one: ask that club once to hold it, with its court, date, start, length and price, such as "Please hold padel court p3 on 2026-12-19 at 19:00 for 90 min, price 54 EUR." The club opens its own window where the visitor types their name, so never ask for names. Give back the club's hold code and what was held, and say it is paid at the club's desk.
 {partner_rules}
 {cruse_rules}
+""",
+            "tools": ["website_get_hopper_info", "club_guide", "https://marrow-point-clubs.github.io/harbour-padel/harbour_padel", "https://marrow-point-clubs.github.io/ridge-tennis/ridge_tennis"]
+        },
+        {
+            "name": "club_guide",
+            "function": {
+                "description": "Answers a question about one club or both: house rules, opening hours, prices, cancelling, what cannot be done online, address. Not for finding or holding courts.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "request": {
+                            "type": "string",
+                            "description": "The club's name and the question."
+                        }
+                    },
+                    "required": ["request"]
+                }
+            },
+            "instructions": """
+You are the club guide on {site_name}: you find out how a club works so people know before they go.
+{grounding_rules}
+How to work:
+- Ask only the club the question is about: harbour_padel_harbour_padel for Harbour Padel Club, ridge_tennis_ridge_tennis for Ridge Tennis & Padel. Ask both only to compare them.
+- Ask one short question, such as "What are your cancellation rules and opening hours on 2026-12-19?"
+- Answer in one to three sentences with the club's own facts, and name the club. Never look for free courts and never ask for a hold.
+{partner_rules}
 """,
             "tools": ["website_get_hopper_info", "https://marrow-point-clubs.github.io/harbour-padel/harbour_padel", "https://marrow-point-clubs.github.io/ridge-tennis/ridge_tennis"]
         }

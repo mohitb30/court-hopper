@@ -1,17 +1,49 @@
-* { box-sizing: border-box; }
-body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #111827; background: #f5f7fb; }
-.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-.top { background: #111827; color: #fff; padding: 14px 0; } .top .wrap { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
-.brand { font-weight: 800; font-size: 20px; } .brand::before { content: "◐ "; color: #facc15; } .tag { margin-left: auto; opacity: .75; font-size: 13px; }
-.hero h1 { font-size: 36px; line-height: 1.15; margin: 30px 0 10px; } .hero p { color: #4b5563; max-width: 760px; }
-h2 { font-size: 20px; margin: 26px 0 10px; }
-.clubs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
-.club { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 16px; }
-.club h3 { margin: 0 0 4px; } .club a { color: #1d4ed8; text-decoration: none; } .club p { margin: 4px 0; color: #4b5563; }
-.sports { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #6b7280 !important; }
-code { font-size: 12px; background: #eef2ff; padding: 2px 6px; border-radius: 6px; word-break: break-all; }
-.small { font-size: 14px; color: #6b7280; } .foot { color: #6b7280; font-size: 13px; padding: 20px; }
-button { font: inherit; }
+/* Night court: dark green court, white lines, one ball-yellow accent for the thing to press. */
+:root { --ink: #10211f; --soft: #51635f; --court: #0b2b2a; --court-2: #124541; --ball: #d8f04a; --paper: #f5f7f1; --card: #fff; --line: #d9e0d8; --link: #0f5b4c; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 12px; }
+body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--paper); }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--link); } h1, h2, h3 { line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: 30px; margin: 72px 0 14px; } h3 { font-size: 20px; margin: 0 0 8px; }
+button, input, select { font: inherit; } button { cursor: pointer; }
+:focus-visible { outline: 3px solid #e8871e; outline-offset: 2px; } #results-title:focus { outline: none; }
+code { font-size: .88em; background: #e6ece4; padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+.small { font-size: 14px; color: var(--soft); }
+.top { background: var(--court); color: #fff; } .top .wrap { display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; padding-top: 14px; padding-bottom: 14px; }
+.brand { color: #fff; text-decoration: none; font-weight: 800; font-size: 20px; letter-spacing: -.02em; } .brand::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 8px; border-radius: 50%; background: var(--ball); }
+.top nav { margin-left: auto; display: flex; gap: 20px; } .top nav a { color: #d4e2dc; text-decoration: none; font-size: 15px; padding: 6px 0; } .top nav a:hover { color: #fff; text-decoration: underline; }
+.hero { position: relative; overflow: hidden; background: var(--court); color: #fff; padding: 34px 0 48px; }
+.hero .lines { position: absolute; inset: 0 0 0 auto; width: 70%; height: 100%; color: #fff; opacity: .1; } .hero .wrap { position: relative; }
+.hero h1 { font-size: clamp(32px, 4.9vw, 54px); font-weight: 800; margin: 0 0 16px; } .hero .lead { font-size: 19px; color: #d4e2dc; max-width: 56ch; margin: 0 0 28px; }
+.search { background: #fff; color: var(--ink); border-radius: 18px; padding: 20px; box-shadow: 0 18px 50px #0006; }
+.fields { display: grid; grid-template-columns: repeat(4, 1fr) auto; gap: 12px; align-items: end; }
+.search label { display: grid; gap: 5px; font-size: 14px; font-weight: 600; color: var(--soft); }
+.search select, #club-address { width: 100%; height: 48px; padding: 0 12px; border: 1px solid #b9c5bd; border-radius: 10px; background: #fff; color: var(--ink); font-weight: 600; }
+.search input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--link); margin: 0; }
+.search .tick { display: flex; align-items: center; gap: 8px; height: 48px; white-space: nowrap; color: var(--ink); }
+.who { display: flex; gap: 16px; align-items: end; justify-content: space-between; margin-top: 16px; } .who fieldset { border: 0; padding: 0; margin: 0; } .who legend { padding: 0; font-size: 14px; font-weight: 600; color: var(--soft); margin-bottom: 5px; }
+.ask-clubs { display: flex; flex-wrap: wrap; gap: 8px; } .search .ask-club { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid #b9c5bd; border-radius: 22px; color: var(--ink); cursor: pointer; } .ask-club:has(:checked) { background: #e8f1e6; border-color: var(--link); }
+#s-go { flex: none; min-height: 52px; padding: 0 28px; border: 0; border-radius: 12px; background: var(--ball); color: var(--court); font-weight: 800; font-size: 18px; } #s-go:hover { background: #c9e335; } #s-go:disabled { background: #e2e6df; color: var(--soft); cursor: default; }
+.told { margin: 12px 0 0; font-size: 14px; color: var(--soft); }
+#results h2 { margin-top: 40px; } #asked { list-style: none; padding: 0; margin: 0 0 20px; color: var(--soft); display: flex; flex-wrap: wrap; gap: 2px 24px; }
+#next-day button, .pick button, .cta, #add-club button { display: inline-block; min-height: 44px; padding: 9px 18px; border: 0; border-radius: 10px; background: var(--link); color: #fff; font-weight: 700; text-decoration: none; } #next-day button:hover, .pick button:hover, .cta:hover, #add-club button:hover { background: var(--court); }
+.picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; } .pick { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; grid-template-columns: 1fr auto; gap: 0 12px; align-items: baseline; }
+.pick p { margin: 0; } .pick-why { grid-column: 1 / -1; font-weight: 700; color: var(--link); } .pick-time { font-size: 28px; font-weight: 800; letter-spacing: -.02em; } .pick-price { font-size: 20px; font-weight: 700; } .pick-where { grid-column: 1 / -1; color: var(--soft); padding: 6px 0 14px; } .pick-where strong { color: var(--ink); } .pick button { grid-column: 1 / -1; }
+.pick button:disabled, .start:disabled { opacity: .5; }
+#hold-status { font-weight: 600; min-height: 1.6em; margin: 14px 0; }
+.boards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; align-items: start; } .board { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; } .board h4 { margin: 0 0 6px; font-size: 18px; } .board h4 span { font-weight: 400; font-size: 13px; color: var(--soft); }
+.court-row { padding: 12px 0; border-top: 1px solid var(--line); } .court-name { margin: 0 0 8px; font-weight: 600; } .starts { display: flex; flex-wrap: wrap; gap: 8px; } .start { min-height: 44px; padding: 0 12px; border: 1px solid #b9c5bd; border-radius: 10px; background: #fff; color: var(--ink); font-variant-numeric: tabular-nums; } .start:hover { background: var(--ball); border-color: var(--court); } .none { color: var(--soft); }
+.holds { margin-top: 24px; background: var(--court); color: #fff; border-radius: 16px; padding: 20px; } .holds ul { list-style: none; margin: 0; padding: 0; } .holds li { display: grid; gap: 2px; padding: 10px 0; } .holds .code { font-size: 22px; color: var(--ball); letter-spacing: .02em; } .holds a { color: #fff; } .holds .small { color: #bcd0c8; margin: 8px 0 0; }
+.log { margin-top: 24px; } .log summary { cursor: pointer; padding: 10px 0; font-weight: 600; } .log p { margin: 12px 0 4px; } .log pre { margin: 0; padding: 12px; background: #e9eee6; border-radius: 10px; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.scroll { overflow-x: auto; } table { border-collapse: collapse; width: 100%; min-width: 620px; background: var(--card); } th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; } thead th { font-size: 14px; color: var(--soft); } #how p { max-width: 70ch; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } .two > div { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+#add-club label { display: block; font-weight: 600; margin-bottom: 6px; } .row { display: flex; gap: 8px; } #add-club button { flex: none; height: 48px; }
+.linkish { border: 0; background: none; padding: 6px 0; color: var(--link); text-decoration: underline; font-weight: 600; } .checks { list-style: none; padding: 0; margin: 0; } .checks li { padding-left: 28px; position: relative; overflow-wrap: anywhere; } .checks li::before { position: absolute; left: 0; font-weight: 800; } .checks .yes::before { content: "✓"; color: var(--link); } .checks .no::before { content: "–"; color: #a13d13; }
+.foot { color: var(--soft); font-size: 14px; padding: 48px 20px 32px; }
+@media (max-width: 860px) { .fields { grid-template-columns: 1fr 1fr; } .who { flex-direction: column; align-items: stretch; } .two { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .top nav { gap: 16px; margin-left: 0; } h2 { margin-top: 52px; } .search { padding: 16px; } .row { flex-direction: column; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* Assistant layout. Append to the site's stylesheet and set the colors to the site's palette. */
 .assistant { margin-top: 48px; }
@@ -25,8 +57,8 @@ button { font: inherit; }
   --ns-font: system-ui, sans-serif;
   --ns-bg: #ffffff;
   --ns-fg: #1f2328;
-  --ns-primary: #1d4ed8;
-  --ns-accent: #1e3a8a;
+  --ns-primary: #0f5b4c;
+  --ns-accent: #0b2b2a;
   --ns-border: #d0d7de;
   --ns-panelbg: #ffffff;
   --ns-msgbg: #f6f8fa;
@@ -42,7 +74,7 @@ button { font: inherit; }
 
 /* Set the height once the runtime has mounted the chat, so a failed load leaves no
    empty box. */
-#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 720px; }
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 560px; }
 /* The runtime gives the chat no background of its own. Keep --ns-msgbg different from
    --ns-bg, or bot replies lose their bubble. */
 #agent-app .ns-chat { background: var(--ns-bg); }

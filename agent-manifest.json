@@ -16,7 +16,7 @@
         "Find me a padel court tomorrow after 18:00 for 90 minutes, cheapest first.",
         "Is there an indoor court on Saturday morning at either club?",
         "Hold the Harbour Padel court at 19:00 for us.",
-        "Can you pay for the court for me?"
+        "What happens if I cancel at Harbour Padel?"
       ]
     }
   ],
@@ -41,7 +41,7 @@
     "reason": "This is a static bundle; a public MCP facade requires an application host."
   },
   "theme": {
-    "primary": "#1d4ed8"
+    "primary": "#0f5b4c"
   },
   "linking": {
     "protocol": "nsdeploy-link/v1",
