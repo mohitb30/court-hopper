@@ -111,6 +111,22 @@ code { font-size: .88em; background: #e6ece4; padding: 1px 5px; border-radius: 5
 /* While a consent card waits, the status line above it already says "Contacting", though
    nothing has been sent. Hide it until the visitor answers. */
 #agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
+/* js/desk.js shows who is working, with one card per club. */
+#agent-app .ns-agents { display: none; }
+#agent-app[data-dev="true"] #desk { display: none; }
+.agents-col { min-width: 0; min-height: 0; }
+.agents-col > [data-ns-slot="agents"] { max-height: 560px; overflow: auto; }
+#desk { border: 1px solid var(--ns-border); border-radius: 12px; background: #fff; padding: 14px; }
+#desk h3 { margin: 0 0 10px; font-size: 15px; }
+#desk ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+#desk li { display: grid; gap: 1px; padding: 9px 11px; border: 1px solid var(--ns-border); border-radius: 9px; font-size: 14px; line-height: 1.35; }
+#desk li.busy { border-color: var(--ns-primary); background: #eef6f1; }
+#desk .role { color: var(--ns-muted); font-size: 12.5px; overflow-wrap: anywhere; }
+#desk .state { font-size: 12.5px; font-weight: 600; }
+#desk .idle .state { color: var(--ns-muted); font-weight: 400; }
+#desk .done .state, #desk .busy .state { color: var(--ns-primary); }
+#desk .failed .state { color: #a4262c; }
+#desk .small { margin: 10px 0 0; font-size: 12.5px; }
 /* Long links in a reply would run out of the bubble on a phone. "anywhere" would also
    let the consent card's buttons shrink and split their labels. */
 #agent-app .ns-msg { overflow-wrap: break-word; }

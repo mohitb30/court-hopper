@@ -303,5 +303,9 @@ export class AssistantMount {
 
 // Boot only in a browser. Node tests import this file to check the dialog's words.
 if (typeof window !== "undefined") {
-  await AssistantMount.start();
+  const engine = await AssistantMount.start();
+  if (engine) {
+    const { Desk } = await import("./js/desk.js");
+    new Desk(engine, document.querySelector("#desk")).start();
+  }
 }
