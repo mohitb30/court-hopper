@@ -104,17 +104,18 @@ export class Search {
     }
   }
 
-  async ask() {
+  /** note: why the day was changed, when the look-ahead moved it. */
+  async ask(note = "") {
     const run = ++this.run, wish = this.wish(), clubs = this.chosen();
     const box = this.$("#results");
     box.hidden = false; box.setAttribute("aria-busy", "true");
     const lines = new Map(clubs.map((c) => [c, el("li", { textContent: `Asking ${c.name}…` })]));
-    this.$("#picks").replaceChildren(); this.$("#boards").replaceChildren(); this.$("#next-day").replaceChildren();
+    this.$("#picks").replaceChildren(); this.$("#boards").replaceChildren(); this.$("#next-day").textContent = note;
     this.$("#results-title").textContent = `${wish.sport[0].toUpperCase() + wish.sport.slice(1)}, ${dayName(wish.date, "long")}${wish.startAfter ? ` after ${wish.startAfter}` : ""}, ${wish.durationMinutes} minutes`;
     this.$("#asked").replaceChildren(...lines.values());
     const answers = await Promise.all(clubs.map(async (club) => {
       const a = await this.askOne(club, wish);
-      if (run === this.run) lines.get(club).textContent = a.ok ? `${club.name}: ${a.starts ? `${a.starts} free start${a.starts === 1 ? "" : "s"}` : "nothing free"}, answered in ${a.ms} ms` : `${club.name}: ${a.reason}`;
+      if (run === this.run) lines.get(club).textContent = a.ok ? `${club.name}: ${a.starts ? `${a.starts} free start${a.starts === 1 ? "" : "s"}` : "nothing free"}, answered in ${a.ms} ms` : a.reason?.startsWith(club.name) ? a.reason : `${club.name}: ${a.reason}`;
       return a;
     }));
     if (run !== this.run) return;
@@ -138,9 +139,8 @@ export class Search {
       if (run !== this.run) return;
       const n = found.reduce((s, a) => s + (a.ok ? a.starts : 0), 0);
       if (n) {
-        const go = el("button", { type: "button", textContent: `Show ${dayName(date, "long")}` });
-        go.addEventListener("click", () => { this.$("#s-day").value = date; this.ask(); });
-        out.replaceChildren(el("p", { textContent: `Nothing free then. The next day with a free court is ${dayName(date, "long")}, with ${n} start${n === 1 ? "" : "s"}.` }), go);
+        this.$("#s-day").value = date;
+        this.ask(`Nothing free on ${dayName(wish.date, "long")}, so this is the next day with a free court.`);
         return;
       }
     }

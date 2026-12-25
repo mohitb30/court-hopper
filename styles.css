@@ -114,6 +114,9 @@ code { font-size: .88em; background: #e6ece4; padding: 1px 5px; border-radius: 5
 /* Long links in a reply would run out of the bubble on a phone. "anywhere" would also
    let the consent card's buttons shrink and split their labels. */
 #agent-app .ns-msg { overflow-wrap: break-word; }
+/* A table of courts needs the whole width, or the price column scrolls out of sight. */
+#agent-app .ns-msg:has(table) { max-width: 100%; }
+#agent-app .ns-msg :is(th, td) { padding: 6px 8px; }
 /* On a phone the consent card is too narrow for its three buttons in one row, and
    "Always allow" breaks onto two lines. Keep each label whole and wrap the row. */
 #agent-app .ns-consent-actions { flex-wrap: wrap; }
